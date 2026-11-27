@@ -41,6 +41,19 @@ on $\{\infty\}\cup\mathbb F_q$.
 The Sylvester transform above only reaches orders $2^k$. Paley I gives orthogonal $\pm1$ transforms
 for every order $q+1$ with $q\equiv 3\pmod 4$ a prime power: $4, 8, 12, 20, 24, 28, 32, 44, 48, \dots$
 
+## The algebra of Walsh-diagonal codes ([`WalshCodeAlgebra.lean`](WalshCodeAlgebra.lean))
+
+A **code** $c\in\mathbb R^{n}$ represents the operator $T_cx=2^{-k}H(c\odot Hx)$. It is applied in
+$O(n\log n)$ additions and never stored as an $n\times n$ matrix.
+
+| Class | Statement | Scope | Lean name |
+|-------|-----------|-------|-----------|
+| `[L]` | **Closed composition in code space**: $T_c\circ T_d=T_{c\odot d}$, $T_c+T_d=T_{c+d}$, $T_{\mathbf 1}=\mathrm{id}$. Composing costs $n$ products instead of a dense $n^3$ product | Operators diagonal in the Walsh basis. A general matrix is not in this class | `op_comp`, `op_add`, `op_one` |
+| `[L-known]` | Walsh characters are the eigenvectors: $T_c\chi_w=c(w)\chi_w$ | Classical harmonic analysis on $(\mathbb Z/2)^k$ | `op_character` |
+| `[L]` | **Exact norm from the code**: $\lVert T_cx\rVert^2\le(\max\lvert c\rvert)^2\lVert x\rVert^2$, with equality on a character | The Lipschitz constant is read from $n$ numbers exactly, not bounded from above | `op_norm_sq_le`, `op_norm_attained` |
+| `[L]` | **Bounded composition defect for quantized codes**: if $\lvert c\rvert\le A$, $\lvert d'\rvert\le B$, $\lvert d-d'\rvert\le\delta_d$, $\lvert c-c'\rvert\le\delta_c$, then $\lVert(T_cT_d-T_{c'}T_{d'})x\rVert^2\le(A\delta_d+B\delta_c)^2\lVert x\rVert^2$ | Entrywise code errors. Composition and certificate both stay in code space | `comp_defect` |
+| `[L-known]` | Dyadic convolution: $T_cx(u)=\sum_vh(u\oplus v)\,x(v)$ with $h=2^{-k}Hc$ | The dyadic counterpart of the Fourier formula for convolution layers | `op_eq_dyadic_conv` |
+
 ## Why it matters
 
 Rotating by $H/\sqrt n$ preserves Euclidean norms and spreads concentrated mass evenly over all
