@@ -1,6 +1,6 @@
 name = "walsh_hadamard"
 version = "0.1.0"
-defaultTargets = ["WalshHadamard", "Paley", "WalshCodeAlgebra"]
+defaultTargets = ["WalshHadamard", "Paley", "WalshCodeAlgebra", "PartialSpectrum"]
 
 [leanOptions]
 autoImplicit = false
@@ -18,3 +18,6 @@ name = "Paley"
 
 [[lean_lib]]
 name = "WalshCodeAlgebra"
+
+[[lean_lib]]
+name = "PartialSpectrum"
